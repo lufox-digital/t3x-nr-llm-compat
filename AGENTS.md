@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <!-- Managed by agent: keep sections & headings; edit content only. Last sync: 2026-08-19 -->
 
 # AGENTS.md — nr_llm_compat
@@ -10,7 +10,7 @@
 
 TYPO3 v13.4/v14.3 extension: runtime LLM compatibility layer. Takes over the LLM provider calls of installed third-party AI extensions and routes them through `nr-llm` — without modifying the third-party code. PHP 8.2+, PHPStan level 10.
 
-Companion repo to [t3x-nr-llm](https://github.com/netresearch/t3x-nr-llm); the design is recorded in `Documentation/Adr/Adr001CompatibilityLayerArchitecture.rst`.
+Companion repo to [t3x-nr-llm](https://github.com/lufox-digital/t3x-nr-llm); the design is recorded in `Documentation/Adr/Adr001CompatibilityLayerArchitecture.rst`.
 
 ## Commands
 

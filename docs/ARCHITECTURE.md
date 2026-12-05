@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # Architecture — nr_llm_compat
 
 Agent-facing component map. Design rationale and the full decision record live in `Documentation/Adr/Adr001CompatibilityLayerArchitecture.rst`; this file only maps the code as it exists.
 
 ## System overview
 
-nr_llm_compat is a runtime compatibility layer: it takes over the LLM provider calls of installed third-party TYPO3 AI extensions and routes them through [nr-llm](https://github.com/netresearch/t3x-nr-llm) (`netresearch/nr-llm`), without modifying the third-party code. Interception happens through the DI container (compiler pass) or through the third-party extension's own provider-configuration hook — never through patches or forks.
+nr_llm_compat is a runtime compatibility layer: it takes over the LLM provider calls of installed third-party TYPO3 AI extensions and routes them through [nr-llm](https://github.com/lufox-digital/t3x-nr-llm) (`netresearch/nr-llm`), without modifying the third-party code. Interception happens through the DI container (compiler pass) or through the third-party extension's own provider-configuration hook — never through patches or forks.
 
 ## Components
 
@@ -44,4 +44,4 @@ There is no phpat/architecture test suite; these rules are enforced by DI config
 - ADR-001 — Compatibility layer architecture: `Documentation/Adr/Adr001CompatibilityLayerArchitecture.rst` (strategies, contracts, fail-closed, opt-in).
 - ADR-002 — A writer for EXT:news, shipped as a tool: `Documentation/Adr/Adr002NewsDraftToolProvision.rst` (the tool-provision strategy, what the tool fixes, why the writers' traits are not reused).
 - CI-cell handling of version-capped dev deps (`passionweb/ai-seo-helper`): comments in `.github/workflows/ci.yml` and the `ci:test:php:phpstan` composer script.
-- Isolated solver test environment (`Tests/SolverEnvironment/`): openai-php/client conflict, issue [#8](https://github.com/netresearch/t3x-nr-llm-compat/issues/8).
+- Isolated solver test environment (`Tests/SolverEnvironment/`): openai-php/client conflict, issue [#8](https://github.com/lufox-digital/t3x-nr-llm-compat/issues/8).
