@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 # ai_filemetadata's OpenAiClient is a private service; this public alias lets
 # the functional tests retrieve the instance the compiled container actually
