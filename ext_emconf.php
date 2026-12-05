@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Copyright (c) 2026 Netresearch DTT GmbH
+ * Copyright (c) 2026 Lufox Digital GmbH
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
@@ -9,8 +9,8 @@ $EM_CONF[$_EXTKEY] = [
     'title' => 'LLM Compatibility Layer',
     'description' => 'Routes the LLM provider calls of third-party AI extensions through nr-llm at runtime, so its provider management, budgets and telemetry apply without modifying them.',
     'category' => 'misc',
-    'author' => 'Netresearch DTT GmbH',
-    'author_company' => 'Netresearch DTT GmbH',
+    'author' => 'Lufox Digital GmbH',
+    'author_company' => 'Lufox Digital GmbH',
     'state' => 'beta',
     'version' => '0.5.12',
     'constraints' => [
