@@ -14,6 +14,7 @@ use Netresearch\NrLlmCompat\Integration\RuntimeConfigurationApplier;
 use Netresearch\NrLlmCompat\Tests\Unit\Fixtures\ConfigurableIntegration;
 use Netresearch\NrLlmCompat\Tests\Unit\Fixtures\ConfigurableRuntimeIntegration;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
@@ -72,12 +73,11 @@ final class RuntimeConfigurationApplierTest extends UnitTestCase
     }
 
     #[Test]
+    #[DoesNotPerformAssertions]
     public function ignoresIntegrationsWithoutRuntimeConfiguration(): void
     {
         // Completing without an error IS the behavior: the applier must not
         // assume every integration provides runtime configuration.
-        $this->expectNotToPerformAssertions();
-
         $integration = new ConfigurableIntegration(packageName: self::INSTALLED_PACKAGE);
         $this->enable($integration->getExtensionKey());
 
