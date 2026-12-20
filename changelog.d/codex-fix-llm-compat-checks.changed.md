@@ -1,0 +1,1 @@
+- Support AI File Metadata 1.7.2 with openai-php/client 0.22. Test the optional ns-t3ai integration on PHP 8.2 through 8.5 while ns-license excludes PHP 8.6.
