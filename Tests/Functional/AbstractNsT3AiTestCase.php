@@ -50,8 +50,21 @@ abstract class AbstractNsT3AiTestCase extends FunctionalTestCase
         'openAiPromptPrefixPageTitle' => 'Act as an SEO expert and write five an optimized title tag for a web page about [Content]',
     ];
 
+    private bool $skippedBeforeSetUp = false;
+
+    protected function tearDown(): void
+    {
+        if (!$this->skippedBeforeSetUp) {
+            parent::tearDown();
+        }
+    }
+
     protected function setUp(): void
     {
+        if (PHP_VERSION_ID >= 80600 && !class_exists(NsT3AiContentService::class)) {
+            $this->skippedBeforeSetUp = true;
+            self::markTestSkipped('ns-t3ai requires ns-license, which excludes PHP 8.6.');
+        }
         parent::setUp();
         // ns_t3ai's service constructor resolves the backend layout language
         // via BackendUtility::getModuleData(), which requires a logged-in

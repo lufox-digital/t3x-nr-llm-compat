@@ -35,6 +35,9 @@ final class NsT3AiContentServiceTest extends UnitTestCase
     protected function setUp(): void
     {
         parent::setUp();
+        if (PHP_VERSION_ID >= 80600 && !class_exists(\NITSAN\NsT3Ai\Service\NsT3AiContentService::class)) {
+            self::markTestSkipped('ns-t3ai requires ns-license, which excludes PHP 8.6.');
+        }
         $this->completions    = new FakeCompletionService();
         $this->requestFactory = $this->createMock(RequestFactory::class);
         // The whole point of the bridge: neither overridden method may reach

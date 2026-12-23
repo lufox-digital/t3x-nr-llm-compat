@@ -50,8 +50,7 @@ final class AiFilemetadataRequestListenerTest extends AbstractAiFilemetadataTest
 
     protected function setUp(): void
     {
-        // The pinned 1.7.0 CI cell has no ModifyRequestDataEvent; the other
-        // cells carry this proof.
+        // Releases before 1.7.1 do not dispatch this event.
         if (!class_exists(ModifyRequestDataEvent::class)) {
             $this->skippedBeforeSetUp = true;
             self::markTestSkipped('The installed ai_filemetadata predates ModifyRequestDataEvent (1.7.1).');

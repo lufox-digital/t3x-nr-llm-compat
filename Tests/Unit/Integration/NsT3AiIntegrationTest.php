@@ -26,6 +26,9 @@ final class NsT3AiIntegrationTest extends UnitTestCase
     protected function setUp(): void
     {
         parent::setUp();
+        if (PHP_VERSION_ID >= 80600 && !class_exists(NsT3AiContentService::class)) {
+            self::markTestSkipped('ns-t3ai requires ns-license, which excludes PHP 8.6.');
+        }
         $this->subject = new NsT3AiIntegration();
     }
 
