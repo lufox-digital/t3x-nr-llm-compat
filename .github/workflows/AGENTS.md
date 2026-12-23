@@ -20,9 +20,10 @@ All jobs are thin callers of central reusable workflows (`netresearch/typo3-ci-w
 
 ## Common patterns
 
-- `remove-dev-deps` removes ai-seo-helper on TYPO3 14 and news and ns-t3ai on PHP 8.6. ns-license requires PHP below 8.6. Keep these exclusions aligned with the test guards and Build/phpstan/phpstan-installed-dev-deps.php.
+- `remove-dev-deps` removes `passionweb/ai-seo-helper` on the ^14.3 cells (it caps at TYPO3 ^13.4) and `nitsan/ns-t3ai` on the PHP 8.6 cells (it requires `nitsan/ns-license`, whose releases without a known advisory cap at PHP < 8.6). Where a package is removed, its tests self-skip and `Build/phpstan/phpstan-installed-dev-deps.php` (the `ci:test:php:phpstan` entry point) excludes the files that reference its classes.
 - New dev dependency that not every matrix cell supports → extend `remove-dev-deps` in `ci.yml` in the same PR.
-- AI File Metadata 1.7.2 uses openai-php/client ^0.22. Composer blocks the client required by the former 1.7.0 pin (PKSA-vsw1-c3px-5pp8). Keep the pre-1.7.1 descriptor cases without installing the vulnerable dependency.
+- openai-php/client up to 0.21.0 has the advisory PKSA-vsw1-c3px-5pp8, and Composer refuses to install it. ai-filemetadata 1.7.0 and 1.7.1 need such a client, so no cell pins 1.7.0. The descriptor unit tests check the contract of releases before 1.7.1; the bridge's own code path for them does not run in CI.
+- typo3-solver up to 3.3.4 allows openai-php/client up to 0.20 only. `Tests/SolverEnvironment/composer.json` therefore installs the fixed 0.22.0 under the alias `0.20.1` (`0.22.0 as 0.20.1`). Remove that requirement once a typo3-solver release allows 0.22.
 - A bridge with a code path for an older release of its package that the matrix no longer installs → when Composer permits a secure install, pin that release through `pin-packages` in the same PR.
 - Coverage upload needs the `CODECOV_TOKEN` secret (passed to the reusable).
 

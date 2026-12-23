@@ -1,6 +1,6 @@
 {
     "name": "netresearch/nr-llm-compat-solver-tests",
-    "description": "Isolated test environment for the typo3-solver integration: eliashaeussler/typo3-solver's openai-php/client floor conflicts with ai-filemetadata's pin (#8), so it cannot join the main require-dev resolution",
+    "description": "Isolated test environment for the typo3-solver integration: eliashaeussler/typo3-solver's upper limit for openai-php/client conflicts with ai-filemetadata's requirement (#8), so it cannot join the main require-dev resolution",
     "license": "GPL-2.0-or-later",
     "type": "project",
     "repositories": [
@@ -15,6 +15,7 @@
     "require": {
         "eliashaeussler/typo3-solver": "^3.3",
         "netresearch/nr-llm-compat": "@dev",
+        "openai-php/client": "0.22.0 as 0.20.1",
         "typo3/cms-install": "^13.4 || ^14.3"
     },
     "require-dev": {

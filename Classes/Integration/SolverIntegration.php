@@ -24,8 +24,8 @@ use Netresearch\NrLlmCompat\Integration\Contract\MethodContract;
  *
  * Class names are deliberately plain strings: unlike the other third-party
  * packages, typo3-solver cannot live in this repo's require-dev set — its
- * `openai-php/client ^0.18+` floor conflicts with ai-filemetadata's `^0.10`
- * pin (issue #8), so its classes are absent from the main test environment.
+ * `openai-php/client` limit (up to 0.20) conflicts with ai-filemetadata's
+ * `^0.22` (issue #8), so its classes are absent from the main test environment.
  * The dedicated environment under Tests/SolverEnvironment/ installs the
  * unmodified package and runs this integration's suites; this file and the
  * bridge are excluded from the main environment's static analysis for the

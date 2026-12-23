@@ -38,20 +38,22 @@ jobs:
     with:
       php-versions: '["8.2","8.3","8.4","8.5","8.6"]'
       typo3-versions: '["^13.4","^14.3"]'
-      # passionweb/ai-seo-helper caps at TYPO3 ^13.4 and georgringer/news at
-      # PHP < 8.6, as does ns-t3ai via ns-license. Where a cell removes one,
-      # its tests self-skip and PHPStan excludes the files referencing its classes
+      # passionweb/ai-seo-helper caps at TYPO3 ^13.4 and nitsan/ns-t3ai, via
+      # nitsan/ns-license, at PHP < 8.6. Where a cell removes one, its tests
+      # self-skip and PHPStan excludes the files referencing its classes
       # (Build/phpstan/phpstan-installed-dev-deps.php).
       # only-for names the TYPO3 lines the dep IS compatible with; it is
       # removed on every other cell. remove-for-php names the PHP versions it
       # is removed on.
-      remove-dev-deps: '[{"dep":"passionweb/ai-seo-helper","only-for":"^13.4"},{"dep":"georgringer/news","remove-for-php":"8.6"},{"dep":"nitsan/ns-t3ai","remove-for-php":"8.6"}]'
+      remove-dev-deps: '[{"dep":"passionweb/ai-seo-helper","only-for":"^13.4"},{"dep":"nitsan/ns-t3ai","remove-for-php":"8.6"}]'
       run-functional-tests: true
       # Runs `composer ci:test:repo` = the isolated typo3-solver test
       # environment (Tests/SolverEnvironment), which cannot join the main
       # require-dev resolution (openai-php/client conflict, #8).
       run-repo-checks: true
-      # 1.7.0 requires an advisory-blocked client. The descriptor tests
-      # exercise the legacy contract without installing that dependency.
+      # No pin-packages cell for mfd/ai-filemetadata 1.7.0: it requires an
+      # openai-php/client that Composer refuses (PKSA-vsw1-c3px-5pp8). The
+      # descriptor tests check that contract; the bridge's code path for
+      # releases before 1.7.1 does not run in CI.
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

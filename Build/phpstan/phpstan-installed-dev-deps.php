@@ -12,8 +12,8 @@ declare(strict_types=1);
  *
  * Some matrix cells remove an optional dev dependency (remove-dev-deps in
  * .github/workflows/ci.yml): passionweb/ai-seo-helper caps at TYPO3 ^13.4,
- * georgringer/news and ns-t3ai via ns-license cap at PHP < 8.6. The files that reference an absent
- * package's classes cannot be analyzed without it; they are excluded here
+ * nitsan/ns-t3ai, via nitsan/ns-license, at PHP < 8.6. The files that reference
+ * an absent package's classes cannot be analyzed without it; they are excluded here
  * and stay covered by the cells that install the package, which analyze
  * the full Build/phpstan/phpstan.neon.
  */
@@ -38,10 +38,6 @@ $filesPerOptionalPackage = [
         'Tests/Functional/AbstractNsT3AiTestCase.php',
         'Tests/Functional/NsT3AiDefaultsTest.php',
         'Tests/Functional/NsT3AiInterceptionTest.php',
-    ],
-    'georgringer/news' => [
-        'Classes/Bridge/News/CreateNewsDraftTool.php',
-        'Classes/Integration/NewsIntegration.php',
     ],
 ];
 
