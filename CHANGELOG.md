@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.14] - 2026-12-24
+
+### Changed
+
+- AI File Metadata 1.7.2 is supported. It changes only its openai-php/client requirement (^0.22), so the bridge is unchanged. CI tests the T3AI integration on PHP 8.2 to 8.5, because the ns-license releases without a known advisory exclude PHP 8.6, and the News tool on PHP 8.6 as well.
+- Keep PHP 8.2 and 8.4 in the `ci` test matrix for isolated Renovate updates to harden-runner in checks.yml. Other changes keep the full matrix.
+
 ## [0.5.13] - 2026-12-09
 
 ### Changed
