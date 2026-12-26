@@ -12,17 +12,17 @@ integrations.ai_seo_helper = 0
 # cat=integrations; type=boolean; label=T3AI (nitsan/ns-t3ai): Route its OpenAI calls (SEO suggestions and RTE content generation) through nr-llm. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
 integrations.ns_t3ai = 0
 
-# cat=integrations; type=boolean; label=AI File Metadata (mfd/ai-filemetadata): Route its alt-text vision calls through nr-llm; its own token statistics keep working. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
+# cat=integrations; type=boolean; label=AI File Metadata (mfd/ai-filemetadata): Route its alt-text vision calls through nr-llm. Its own token statistics keep working. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
 integrations.ai_filemetadata = 0
 
-# cat=integrations; type=boolean; label=Texter (in2code/texter): Point its official llmRepositoryClass hook at nr-llm; prompt prefix and per-page conversation history keep working. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
+# cat=integrations; type=boolean; label=Texter (in2code/texter): Point its official llmRepositoryClass hook at nr-llm. Prompt prefix and per-page conversation history keep working. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
 integrations.texter = 0
 
 # cat=integrations; type=boolean; label=Exception Solver (eliashaeussler/typo3-solver): Point its official provider setting at nr-llm. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
 integrations.solver = 0
 
-# cat=integrations; type=boolean; label=News (georgringer/news): Give nr-llm's assistant a create_news_draft tool that creates hidden news articles in a storage folder as the acting backend user; the tool itself stays off until an administrator enables it in nr-llm's Tools module. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
+# cat=integrations; type=boolean; label=News (georgringer/news): Give nr-llm's assistant a create_news_draft tool that creates hidden news articles in a storage folder as the acting backend user. The tool itself stays off until an administrator enables it in nr-llm's Tools module. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
 integrations.news = 0
 
-# cat=integrations; type=boolean; label=Sitescore (in2code/sitescore): Point its official llmRepositoryClass hook at nr-llm, so the page analysis behind the page module's scores and suggestions runs through nr-llm; the analysis sends the page's full rendered HTML. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
+# cat=integrations; type=boolean; label=Sitescore (in2code/sitescore): Point its official llmRepositoryClass hook at nr-llm, so the page analysis behind the page module's scores and suggestions runs through nr-llm. The analysis sends the page's full rendered HTML. Only takes effect when a supported version is installed and the contract check passes — see "vendor/bin/typo3 nrllm:compat:status".
 integrations.sitescore = 0
