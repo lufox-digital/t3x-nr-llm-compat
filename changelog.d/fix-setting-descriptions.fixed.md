@@ -1,0 +1,1 @@
+- The extension configuration shows the whole description of each integration. TYPO3 cut four of them at the first semicolon, so the condition for an integration to take effect was missing there.
