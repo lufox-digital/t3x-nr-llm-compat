@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.15] - 2026-12-29
+
+### Fixed
+
+- The extension configuration shows the whole description of each integration. TYPO3 cut four of them at the first semicolon, so the condition for an integration to take effect was missing there.
+
 ## [0.5.14] - 2026-12-24
 
 ### Changed
