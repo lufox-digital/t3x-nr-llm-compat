@@ -1,0 +1,1 @@
+- The README and the description of the extension say that it needs a Composer-based TYPO3 installation. nr-llm needs PHP libraries that its TER package does not contain, so the extension cannot run in classic mode.

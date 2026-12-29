@@ -65,6 +65,9 @@ reports for every known integration: installed version, contract verification re
 composer require netresearch/nr-llm-compat
 ```
 
+> [!WARNING]
+> nr_llm_compat requires a Composer-based TYPO3 installation. Installing it through the Extension Manager (classic mode) is not supported: nr-llm needs PHP libraries that its TER package does not contain.
+
 Requires TYPO3 13.4 or 14.3 and a configured [nr-llm](https://github.com/lufox-digital/t3x-nr-llm). Enable individual integrations in the extension configuration of `nr_llm_compat`.
 
 ## Security
