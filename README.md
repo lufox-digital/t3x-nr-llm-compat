@@ -43,6 +43,10 @@ AI File Metadata's own `temperature` setting has no effect while the integration
 
 > **Upgrading with a `ModifyRequestDataEvent` listener:** a site whose listener adds tools or changes anything but the system prompt gets no alt texts while the integration is active. A changed or removed temperature and an image detail level of `auto` are the exceptions: they are accepted and have no effect. Every request is refused. An upload logs the refusal. `ai:generate-alt-texts` stops at the first file. The backend's alt-text suggestion button reports a failed request, because its AJAX action has no error handling. `vendor/bin/typo3 nrllm:compat:status` names the registered listeners, also before the integration is enabled. Remove or adapt such a listener, or leave the integration disabled.
 
+## Marking generated content
+
+No integration marks what a third-party extension saves as generated. On a page or a content element an editor can switch on the field *Written by AI* on the *Access* tab; nr-llm adds it. Other records do not have the field, for example news or the metadata of a file. The [manual of nr-llm](https://docs.typo3.org/p/netresearch/nr-llm/main/en-us/Administration/AiWritten.html) says how a site shows a notice to its visitors.
+
 ## Diagnostics
 
 ```bash
