@@ -7,7 +7,7 @@
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'LLM Compatibility Layer',
-    'description' => 'Routes the LLM provider calls of third-party AI extensions through nr-llm at runtime, so its provider management, budgets and telemetry apply without modifying them.',
+    'description' => 'Routes the LLM provider calls of third-party AI extensions through nr-llm at runtime, so its provider management, budgets and telemetry apply without modifying them. Needs a Composer-based TYPO3 installation.',
     'category' => 'misc',
     'author' => 'Lufox Digital GmbH',
     'author_company' => 'Lufox Digital GmbH',
