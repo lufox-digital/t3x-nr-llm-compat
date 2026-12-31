@@ -1,2 +1,0 @@
-- nr-llm 0.56 is accepted, so the extension installs together with nr-llm 0.56.0.
-- With nr-llm 0.56, the `temperature` setting of AI File Metadata reaches the provider, so its alt texts can differ from before. Older versions of nr-llm send no temperature.

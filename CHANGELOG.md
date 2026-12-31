@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.16] - 2027-01-01
+
+### Changed
+
+- nr-llm 0.56 is accepted, so the extension installs together with nr-llm 0.56.0.
+- With nr-llm 0.56, the `temperature` setting of AI File Metadata reaches the provider, so its alt texts can differ from before. Older versions of nr-llm send no temperature.
+
+- The README and the description of the extension say that it needs a Composer-based TYPO3 installation. nr-llm needs PHP libraries that its TER package does not contain, so the extension cannot run in classic mode.
+
+### Fixed
+
+- The README says that no integration marks generated content, and how an editor can mark a page or a content element with the field *Written by AI* of nr-llm.
+
+- AI File Metadata: a temperature that a `ModifyRequestDataEvent` listener sets, changes or removes is passed on to nr-llm. A value outside 0 to 2 is refused like the other changes that nr-llm cannot express. `nrllm:compat:status` says so.
+
 ## [0.5.15] - 2026-12-29
 
 ### Fixed
