@@ -50,17 +50,18 @@ use UnexpectedValueException;
  *   holds for the extension's own prompt as well. A detail level of "auto"
  *   counts as unchanged, since nr-llm sends "auto" when none is set
  *   (VisionService::analyzeImageFull(), v0.55.1). A changed or removed
- *   temperature counts as unchanged too: nr-llm's vision providers send no
- *   temperature (netresearch/t3x-nr-llm#1474), so it would change nothing.
+ *   temperature is passed on. nr-llm sends it from 0.56 on
+ *   (netresearch/t3x-nr-llm#1474), older versions send none.
  *   Any other change cannot be expressed reliably through nr-llm, so the
  *   request is refused with an UnmappableRequestChangeException naming the
  *   keys. That includes tools, another model, other messages and further
  *   keys, and also: an image detail level other than "auto",
  *   which only the OpenAI-style providers send, and the bridge cannot know
- *   which provider nr-llm resolves; an empty system prompt; and
- *   max_tokens/max_completion_tokens, because without
- *   a finish reason (netresearch/t3x-nr-llm#1473) an answer cut off at a
- *   listener's token limit could not be told apart and would be stored.
+ *   which provider nr-llm resolves; an empty system prompt; a temperature
+ *   outside 0 to 2; and max_tokens/max_completion_tokens, because nr-llm
+ *   before 0.56 reports no finish reason (netresearch/t3x-nr-llm#1473), so an
+ *   answer cut off at a listener's token limit could not be told apart and
+ *   would be stored.
  *   A refused request is never sent to OpenAI instead: that needs the
  *   extension's own API key and bypasses nr-llm's budgets and policies.
  * - An empty completion throws instead of returning '', as 1.7.1 does. A
@@ -121,8 +122,8 @@ final readonly class OpenAiClient extends OriginalOpenAiClient
         // fail, so its listeners run for an empty image too. Their changes
         // are only mapped (or refused) for an image that will be sent.
         if ($dispatchesRequestEvent) {
-            $builtPrompt = $prompt;
-            $prompt      = $this->applyRequestListeners($prompt, $imageUrl, $temperature, $fileUid, $image !== '');
+            $builtPrompt            = $prompt;
+            [$prompt, $temperature] = $this->applyRequestListeners($prompt, $imageUrl, $temperature, $fileUid, $image !== '');
             if ($prompt !== $builtPrompt) {
                 $this->logger->info('Prompt changed by a ModifyRequestDataEvent listener: ' . $prompt);
             }
@@ -186,10 +187,12 @@ final readonly class OpenAiClient extends OriginalOpenAiClient
 
     /**
      * Builds the request data exactly as the original does, lets the
-     * listeners change it, and returns the prompt to send, the only part a
-     * listener may change.
+     * listeners change it, and returns the prompt and the temperature to
+     * send, the only parts a listener may change.
+     *
+     * @return array{string, ?float}
      */
-    private function applyRequestListeners(string $prompt, string $imageUrl, ?float $temperature, int $fileUid, bool $mapChanges): string
+    private function applyRequestListeners(string $prompt, string $imageUrl, ?float $temperature, int $fileUid, bool $mapChanges): array
     {
         // The raw setting, as the original reads it: only '' falls back to
         // the default model, a null stays null.
@@ -212,7 +215,7 @@ final readonly class OpenAiClient extends OriginalOpenAiClient
 
         $modified = $event->getRequestData();
         if (!$mapChanges) {
-            return $prompt;
+            return [$prompt, $temperature];
         }
 
         $unmapped = [];
@@ -230,15 +233,16 @@ final readonly class OpenAiClient extends OriginalOpenAiClient
                 continue;
             }
 
-            // nr-llm's vision providers send no temperature (netresearch/t3x-nr-llm#1474),
-            // so a listener's temperature, like the configured one, changes nothing sent.
-            if ($key === 'temperature') {
+            // The range that VisionOptions accepts; null means that none is sent.
+            if ($key === 'temperature' && ($value === null || (is_numeric($value) && $value >= 0 && $value <= 2))) {
+                $temperature = $value === null ? null : (float) $value;
+
                 continue;
             }
 
             $changedPrompt = $key === 'messages' ? $this->changedPrompt($value, $imageUrl) : null;
             if ($changedPrompt === null) {
-                // Everything but a changed system prompt and the temperature,
+                // Everything but a changed system prompt and a valid temperature,
                 // among them "model" (routing is nr-llm's configuration, as for
                 // the extension's own model setting), the token limits and the
                 // image detail level: see the class docblock.
@@ -267,7 +271,7 @@ final readonly class OpenAiClient extends OriginalOpenAiClient
             );
         }
 
-        return $prompt;
+        return [$prompt, $temperature];
     }
 
     /**
@@ -457,9 +461,6 @@ final readonly class OpenAiClient extends OriginalOpenAiClient
     {
         $options = new VisionOptions();
 
-        // The extension's own temperature setting, as before 1.7.1. A
-        // listener's temperature is not passed on: no vision provider sends
-        // one (netresearch/t3x-nr-llm#1474).
         if ($temperature !== null) {
             $options = $options->withTemperature($temperature);
         }

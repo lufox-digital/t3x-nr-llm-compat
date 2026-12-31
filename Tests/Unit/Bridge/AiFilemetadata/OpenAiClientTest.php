@@ -347,16 +347,6 @@ final class OpenAiClientTest extends UnitTestCase
         yield 'empty tools list' => [static fn (array $data): array => [...$data, 'tools' => []]];
         yield 'null tools' => [static fn (array $data): array => [...$data, 'tools' => null]];
         yield 'temperature as numeric string' => [static fn (array $data): array => [...$data, 'temperature' => '0.3']];
-        // nr-llm's vision providers send no temperature (netresearch/t3x-nr-llm#1474),
-        // so a listener's temperature changes nothing sent.
-        yield 'changed temperature' => [static fn (array $data): array => [...$data, 'temperature' => 0.9]];
-        yield 'removed temperature' => [
-            static function (array $data): array {
-                unset($data['temperature']);
-
-                return $data;
-            },
-        ];
     }
 
     /**
@@ -380,6 +370,65 @@ final class OpenAiClientTest extends UnitTestCase
         $options = $this->vision->analyzeImageFullCalls[0]['options'];
         self::assertNotNull($options);
         self::assertSame(0.3, $options->getTemperature());
+    }
+
+    /**
+     * @return iterable<string, array{Closure(array<mixed>): array<mixed>, ?float}>
+     */
+    public static function temperaturesOfListeners(): iterable
+    {
+        yield 'changed' => [static fn (array $data): array => [...$data, 'temperature' => 0.9], 0.9];
+        yield 'numeric string' => [static fn (array $data): array => [...$data, 'temperature' => '0.9'], 0.9];
+        yield 'zero' => [static fn (array $data): array => [...$data, 'temperature' => 0], 0.0];
+        yield 'null' => [static fn (array $data): array => [...$data, 'temperature' => null], null];
+        yield 'removed' => [
+            static function (array $data): array {
+                unset($data['temperature']);
+
+                return $data;
+            },
+            null,
+        ];
+    }
+
+    /**
+     * @param Closure(array<mixed>): array<mixed> $change
+     */
+    #[Test]
+    #[DataProvider('temperaturesOfListeners')]
+    public function passesOnTheTemperatureOfAListener(Closure $change, ?float $expected): void
+    {
+        $this->requireRequestEvent();
+        $this->usageTracker->expects(self::once())->method('track');
+
+        $this->createSubject(
+            ['altTextPrompt' => '', 'temperature' => '0.3'],
+            static function (ModifyRequestDataEvent $event) use ($change): void {
+                $event->setRequestData($change($event->getRequestData()));
+            },
+        )->buildAltText('bytes');
+
+        $options = $this->vision->analyzeImageFullCalls[0]['options'];
+        self::assertNotNull($options);
+        self::assertSame($expected, $options->getTemperature());
+    }
+
+    #[Test]
+    public function passesOnATemperatureThatAListenerAdds(): void
+    {
+        $this->requireRequestEvent();
+        $this->usageTracker->expects(self::once())->method('track');
+
+        $this->createSubject(
+            ['altTextPrompt' => '', 'temperature' => ''],
+            static function (ModifyRequestDataEvent $event): void {
+                $event->setRequestData([...$event->getRequestData(), 'temperature' => 0.4]);
+            },
+        )->buildAltText('bytes');
+
+        $options = $this->vision->analyzeImageFullCalls[0]['options'];
+        self::assertNotNull($options);
+        self::assertSame(0.4, $options->getTemperature());
     }
 
     /**
@@ -606,6 +655,8 @@ final class OpenAiClientTest extends UnitTestCase
      */
     public static function listenerChangesNrLlmDoesNotForward(): iterable
     {
+        yield 'temperature that is no number' => [static fn (array $data): array => [...$data, 'temperature' => 'high'], 'temperature'];
+        yield 'temperature out of range' => [static fn (array $data): array => [...$data, 'temperature' => 2.5], 'temperature'];
         yield 'max_tokens' => [static fn (array $data): array => [...$data, 'max_tokens' => 120], 'max_tokens'];
         yield 'max_completion_tokens' => [static fn (array $data): array => [...$data, 'max_completion_tokens' => 120], 'max_completion_tokens'];
         yield 'image detail level' => [
@@ -678,10 +729,9 @@ final class OpenAiClientTest extends UnitTestCase
     }
 
     /**
-     * nr-llm's vision providers send no temperature (netresearch/t3x-nr-llm#1474),
-     * only the OpenAI-style ones send an image detail level, and without a
-     * finish reason (#1473) a token limit could let a truncated alt text
-     * through.
+     * Only the OpenAI-style providers send an image detail level, and a token
+     * limit could let a truncated alt text through, because nr-llm before 0.56
+     * reports no finish reason (netresearch/t3x-nr-llm#1473).
      *
      * @param Closure(array<mixed>): array<mixed> $change
      */

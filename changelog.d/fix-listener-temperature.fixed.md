@@ -1,0 +1,1 @@
+- AI File Metadata: a temperature that a `ModifyRequestDataEvent` listener sets, changes or removes is passed on to nr-llm. A value outside 0 to 2 is refused like the other changes that nr-llm cannot express.
