@@ -41,7 +41,7 @@ AI File Metadata is supported up to 1.6.6 and 1.7.2, the verified releases (`>=1
 
 AI File Metadata's own `temperature` setting reaches the provider with nr-llm 0.56 or later. Older versions of nr-llm send no temperature ([lufox-digital/t3x-nr-llm#1474](https://github.com/lufox-digital/t3x-nr-llm/issues/1474)), so there the setting has no effect.
 
-> **Upgrading with a `ModifyRequestDataEvent` listener:** a site whose listener adds tools or changes anything but the system prompt or the temperature gets no alt texts while the integration is active. An image detail level of `auto` is accepted and has no effect. With any other change, every request is refused. An upload logs the refusal. `ai:generate-alt-texts` stops at the first file. The backend's alt-text suggestion button reports a failed request, because its AJAX action has no error handling. `vendor/bin/typo3 nrllm:compat:status` names the registered listeners, also before the integration is enabled. Remove or adapt such a listener, or leave the integration disabled.
+> **Upgrading with a `ModifyRequestDataEvent` listener:** a site whose listener adds tools or changes anything but the system prompt or a temperature from 0 to 2 gets no alt texts while the integration is active. An image detail level of `auto` is accepted and has no effect. With any other change, every request is refused. An upload logs the refusal. `ai:generate-alt-texts` stops at the first file. The backend's alt-text suggestion button reports a failed request, because its AJAX action has no error handling. `vendor/bin/typo3 nrllm:compat:status` names the registered listeners, also before the integration is enabled. Remove or adapt such a listener, or leave the integration disabled.
 
 ## Marking generated content
 

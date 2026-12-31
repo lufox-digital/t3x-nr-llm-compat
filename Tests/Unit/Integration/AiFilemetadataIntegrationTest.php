@@ -166,7 +166,7 @@ final class AiFilemetadataIntegrationTest extends UnitTestCase
         self::assertCount(1, $notes);
         self::assertStringContainsString('2 ModifyRequestDataEvent listener(s) registered: Vendor\\Site\\AddWebSearchTool::addTool, Vendor\\Site\\Other.', $notes[0]);
         self::assertStringContainsString('other request keys) makes the bridge refuse the request.', $notes[0]);
-        self::assertStringContainsString('A changed or removed temperature and a detail level of "auto" are accepted and have no effect.', $notes[0]);
+        self::assertStringContainsString('A temperature from 0 to 2, or a removed one, is passed on as well; nr-llm sends it from version 0.56 on. A detail level of "auto" is accepted and has no effect. Any other change (tools, model, token limits, a temperature outside 0 to 2,', $notes[0]);
         self::assertStringContainsString('backend alt-text suggestion fails', $notes[0]);
 
         $before = (new AiFilemetadataIntegration(self::PRESENT_EVENT_CLASS))->getStatusNotes($listeners, false);
@@ -195,7 +195,7 @@ final class AiFilemetadataIntegrationTest extends UnitTestCase
 
         self::assertCount(1, $notes);
         self::assertStringContainsString('could not be read', $notes[0]);
-        self::assertStringContainsString('the temperature (no effect) or a detail level of "auto" (no effect)', $notes[0]);
+        self::assertStringContainsString('the system prompt, a temperature from 0 to 2 or a detail level of "auto" (no effect)', $notes[0]);
     }
 
     #[Test]
@@ -230,7 +230,7 @@ final class AiFilemetadataIntegrationTest extends UnitTestCase
     }
 
     #[Test]
-    public function notesThatTheConfiguredTemperatureHasNoEffect(): void
+    public function notesFromWhichNrLlmTheConfiguredTemperatureTakesEffect(): void
     {
         $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['ai_filemetadata']['temperature'] = '0.4';
 
@@ -242,9 +242,9 @@ final class AiFilemetadataIntegrationTest extends UnitTestCase
         }
 
         self::assertCount(1, $active);
-        self::assertStringContainsString("ai_filemetadata's temperature setting has no effect", $active[0]);
+        self::assertStringContainsString("ai_filemetadata's temperature setting takes effect with nr-llm 0.56 or later: older versions send no temperature", $active[0]);
         self::assertStringContainsString('netresearch/t3x-nr-llm#1474', $active[0]);
-        self::assertStringContainsString('will have no effect', $before[0]);
+        self::assertStringContainsString('will take effect with nr-llm 0.56 or later', $before[0]);
         self::assertSame([], (new AiFilemetadataIntegration(self::ABSENT_EVENT_CLASS))->getStatusNotes([], true));
     }
 

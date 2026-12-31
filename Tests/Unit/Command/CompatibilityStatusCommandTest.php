@@ -159,7 +159,7 @@ final class CompatibilityStatusCommandTest extends UnitTestCase
         self::assertStringContainsString('ACTIVE', $display);
         self::assertStringContainsString('1 ModifyRequestDataEvent listener(s) registered: Vendor\\Site\\AddWebSearchTool::addTool', $display);
         self::assertStringContainsString('other request keys) makes the bridge refuse the request.', $display);
-        self::assertStringContainsString('A changed or removed temperature and a detail level of "auto" are accepted and have no effect.', $display);
+        self::assertStringContainsString('A temperature from 0 to 2, or a removed one, is passed on as well; nr-llm sends it from version 0.56 on. A detail level of "auto" is accepted and has no effect. Any other change (tools, model, token limits, a temperature outside 0 to 2,', $display);
     }
 
     #[Test]
