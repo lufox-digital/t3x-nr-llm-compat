@@ -1,1 +1,0 @@
-- The README says that no integration marks generated content, and how an editor can mark a page or a content element with the field *Written by AI* of nr-llm.
