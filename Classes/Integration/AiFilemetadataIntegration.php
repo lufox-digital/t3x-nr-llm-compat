@@ -79,8 +79,8 @@ final readonly class AiFilemetadataIntegration implements IntegrationInterface, 
     /**
      * From 1.7.1 on, names the registered ModifyRequestDataEvent listeners:
      * the bridge refuses every request in which a listener changes more than
-     * the system prompt, the temperature or a detail level of "auto", so a
-     * site with such a listener gets no alt texts.
+     * the system prompt, a temperature from 0 to 2 or a detail level of
+     * "auto", so a site with such a listener gets no alt texts.
      */
     public function readsEventListeners(): bool
     {
@@ -92,8 +92,8 @@ final readonly class AiFilemetadataIntegration implements IntegrationInterface, 
         $notes = [];
         if ($this->temperatureIsConfigured()) {
             $notes[] = sprintf(
-                "ai_filemetadata's temperature setting %s no effect: nr-llm's vision providers do not send a temperature yet (netresearch/t3x-nr-llm#1474).",
-                $active ? 'has' : 'will have',
+                "ai_filemetadata's temperature setting %s effect with nr-llm 0.56 or later: older versions send no temperature (netresearch/t3x-nr-llm#1474).",
+                $active ? 'takes' : 'will take',
             );
         }
 
@@ -103,7 +103,7 @@ final readonly class AiFilemetadataIntegration implements IntegrationInterface, 
 
         $names = $this->requestEventListenerNames($eventListeners);
         if ($names === null) {
-            $notes[] = "The registered ModifyRequestDataEvent listeners could not be read: TYPO3's listener definitions have an unexpected shape. A listener that changes anything but the system prompt, the temperature (no effect) or a detail level of \"auto\" (no effect) makes the bridge refuse the request.";
+            $notes[] = "The registered ModifyRequestDataEvent listeners could not be read: TYPO3's listener definitions have an unexpected shape. A listener that changes anything but the system prompt, a temperature from 0 to 2 or a detail level of \"auto\" (no effect) makes the bridge refuse the request.";
 
             return $notes;
         }
@@ -113,7 +113,7 @@ final readonly class AiFilemetadataIntegration implements IntegrationInterface, 
         }
 
         $notes[] = sprintf(
-            '%d ModifyRequestDataEvent listener(s) registered: %s. The bridge passes on a changed system prompt, as nr-llm\'s prompt (sent in the user message; the original\'s fixed user text is not sent). A changed or removed temperature and a detail level of "auto" are accepted and have no effect. Any other change (tools, model, token limits, an image detail level other than "auto", other request keys) %s. Then no alt text is generated for that file, ai:generate-alt-texts stops there, and the backend alt-text suggestion fails.',
+            '%d ModifyRequestDataEvent listener(s) registered: %s. The bridge passes on a changed system prompt, as nr-llm\'s prompt (sent in the user message; the original\'s fixed user text is not sent). A temperature from 0 to 2, or a removed one, is passed on as well; nr-llm sends it from version 0.56 on. A detail level of "auto" is accepted and has no effect. Any other change (tools, model, token limits, a temperature outside 0 to 2, an image detail level other than "auto", other request keys) %s. Then no alt text is generated for that file, ai:generate-alt-texts stops there, and the backend alt-text suggestion fails.',
             count($names),
             implode(', ', $names),
             $active ? 'makes the bridge refuse the request' : 'makes the bridge refuse the request once the integration is enabled',
